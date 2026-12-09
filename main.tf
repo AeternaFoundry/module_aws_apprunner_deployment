@@ -3,5 +3,12 @@ resource "aws_apprunner_deployment" "apprunner_deployments" {
 
   service_arn = each.value.service_arn
   region      = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

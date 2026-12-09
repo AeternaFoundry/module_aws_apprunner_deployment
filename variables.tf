@@ -5,11 +5,16 @@ Required:
     - service_arn
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
     service_arn = string
     region      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
